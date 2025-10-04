@@ -1,0 +1,113 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Spring-inspired design system - bright landscapes and natural beauty */
+  --background: oklch(0.99 0.005 120); /* Soft cream white with hint of warmth */
+  --foreground: oklch(0.25 0.02 160); /* Deep forest green for text */
+  --card: oklch(0.97 0.01 200); /* Soft sky-tinted card background */
+  --card-foreground: oklch(0.3 0.02 160); /* Forest green text on cards */
+  --popover: oklch(0.99 0.005 120); /* Warm white popover */
+  --popover-foreground: oklch(0.25 0.02 160); /* Deep green text */
+  --primary: oklch(0.65 0.08 240); /* Cornflower blue primary */
+  --primary-foreground: oklch(0.99 0.005 120); /* Warm white on primary */
+  --secondary: oklch(0.7 0.12 130); /* Fresh lime green accent */
+  --secondary-foreground: oklch(0.25 0.02 160); /* Forest green on secondary */
+  --muted: oklch(0.95 0.02 200); /* Soft sky blue for muted sections */
+  --muted-foreground: oklch(0.4 0.02 160); /* Muted forest green text */
+  --accent: oklch(0.8 0.15 80); /* Warm sunlight yellow */
+  --accent-foreground: oklch(0.25 0.02 160); /* Forest green on accent */
+  --destructive: oklch(0.65 0.15 40); /* Warm coral for errors */
+  --destructive-foreground: oklch(0.99 0.005 120); /* Warm white on destructive */
+  --border: oklch(0.88 0.02 200); /* Soft sky border */
+  --input: oklch(0.98 0.01 200); /* Very light sky for inputs */
+  --ring: oklch(0.65 0.08 240); /* Cornflower blue focus ring */
+  --chart-1: oklch(0.65 0.08 240); /* Cornflower blue */
+  --chart-2: oklch(0.7 0.12 130); /* Lime green */
+  --chart-3: oklch(0.8 0.15 80); /* Sunlight yellow */
+  --chart-4: oklch(0.75 0.06 200); /* Sky blue */
+  --chart-5: oklch(0.45 0.08 160); /* Forest green */
+  --radius: 0.75rem; /* Softer, more organic radius */
+  --sidebar: oklch(0.96 0.02 200); /* Soft sky sidebar */
+  --sidebar-foreground: oklch(0.25 0.02 160); /* Forest green sidebar text */
+  --sidebar-primary: oklch(0.65 0.08 240); /* Cornflower blue in sidebar */
+  --sidebar-primary-foreground: oklch(0.99 0.005 120); /* Warm white on sidebar primary */
+  --sidebar-accent: oklch(0.7 0.12 130); /* Lime green accent in sidebar */
+  --sidebar-accent-foreground: oklch(0.25 0.02 160); /* Forest green on sidebar accent */
+  --sidebar-border: oklch(0.88 0.02 200); /* Soft border in sidebar */
+  --sidebar-ring: oklch(0.65 0.08 240); /* Focus ring in sidebar */
+}
+
+.dark {
+  /* Dark mode with spring evening colors */
+  --background: oklch(0.15 0.02 160); /* Deep forest night */
+  --foreground: oklch(0.92 0.01 200); /* Soft moonlight text */
+  --card: oklch(0.18 0.02 160); /* Dark forest card background */
+  --card-foreground: oklch(0.92 0.01 200); /* Moonlight text on cards */
+  --popover: oklch(0.18 0.02 160); /* Dark forest popover */
+  --popover-foreground: oklch(0.92 0.01 200); /* Moonlight popover text */
+  --primary: oklch(0.7 0.08 240); /* Brighter cornflower for dark mode */
+  --primary-foreground: oklch(0.15 0.02 160); /* Forest dark on primary */
+  --secondary: oklch(0.65 0.12 130); /* Muted lime green */
+  --secondary-foreground: oklch(0.15 0.02 160); /* Forest dark on secondary */
+  --muted: oklch(0.22 0.02 160); /* Dark muted forest */
+  --muted-foreground: oklch(0.75 0.01 200); /* Light muted text */
+  --accent: oklch(0.75 0.12 80); /* Gentle golden accent */
+  --accent-foreground: oklch(0.15 0.02 160); /* Forest dark on accent */
+  --destructive: oklch(0.6 0.15 40); /* Muted coral for errors */
+  --destructive-foreground: oklch(0.92 0.01 200); /* Moonlight on destructive */
+  --border: oklch(0.3 0.02 160); /* Dark forest border */
+  --input: oklch(0.2 0.02 160); /* Dark input background */
+  --ring: oklch(0.7 0.08 240); /* Bright cornflower focus ring */
+  --chart-1: oklch(0.7 0.08 240); /* Bright cornflower */
+  --chart-2: oklch(0.65 0.12 130); /* Muted lime */
+  --chart-3: oklch(0.75 0.12 80); /* Golden yellow */
+  --chart-4: oklch(0.7 0.06 200); /* Soft sky */
+  --chart-5: oklch(0.4 0.08 160); /* Deep forest */
+  --sidebar: oklch(0.12 0.02 160); /* Very dark forest sidebar */
+  --sidebar-foreground: oklch(0.92 0.01 200); /* Moonlight sidebar text */
+  --sidebar-primary: oklch(0.7 0.08 240); /* Bright cornflower in dark sidebar */
+  --sidebar-primary-foreground: oklch(0.15 0.02 160); /* Forest dark on sidebar primary */
+  --sidebar-accent: oklch(0.65 0.12 130); /* Muted lime in dark sidebar */
+  --sidebar-accent-foreground: oklch(0.15 0.02 160); /* Forest dark on sidebar accent */
+  --sidebar-border: oklch(0.3 0.02 160); /* Dark forest sidebar border */
+  --sidebar-ring: oklch(0.7 0.08 240); /* Bright focus ring in dark sidebar */
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-aktiv-grotesk;
+  }
+  /* Added typography hierarchy inspired by reference sites */
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-system-ui font-normal;
+  }
+  h1 {
+    @apply text-4xl md:text-6xl font-normal leading-tight text-balance;
+  }
+  h2 {
+    @apply text-3xl md:text-4xl font-normal leading-tight text-balance;
+  }
+  h3 {
+    @apply text-2xl md:text-3xl font-normal leading-snug text-balance;
+  }
+  p {
+    @apply leading-relaxed text-pretty;
+  }
+  .text-secondary {
+    @apply font-universal-sans font-bold;
+  }
+}
